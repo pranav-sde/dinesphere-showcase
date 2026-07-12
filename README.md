@@ -18,3 +18,19 @@ DineSphere is a production-inspired QR-based restaurant ordering platform design
 Customers can simply scan a QR code placed on their table to browse menus, place orders, and track their order status without downloading an application or creating an account.
 
 The platform focuses on scalability, security, modularity, and low-latency communication while supporting restaurant operations such as order management, inventory handling, and payment processing.
+
+## ✨ Features
+
+- QR-based Table Ordering
+- JWT-based Customer Sessions
+- Restaurant Dashboard
+- Menu Management
+- Cart Management using Redis
+- Order Management
+- Inventory Reservation
+- Payment Integration
+- Event-driven Communication
+- Real-time Order Tracking
+- Dockerized Services
+- Hotels, Rooms and Table Integrated QR
+- Live Waiter Calling functionality
