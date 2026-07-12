@@ -1,0 +1,41 @@
+# Component Diagram
+
+```mermaid
+flowchart LR
+
+Gateway["Gateway / Controllers"]
+
+Gateway --> Auth
+Gateway --> Menu
+Gateway --> Cart
+Gateway --> Orders
+Gateway --> Inventory
+Gateway --> Kitchen
+Gateway --> Captain
+Gateway --> Hotel
+Gateway --> Bar
+Gateway --> Payment
+Gateway --> Subscription
+Gateway --> Notification
+
+Orders --> Inventory
+Orders --> Payment
+
+Kitchen --> Orders
+
+Captain --> Orders
+
+Hotel --> Orders
+
+Payment --> Notification
+
+Subscription --> Payment
+
+Auth --> Redis
+
+Orders --> Mongo
+
+Menu --> Mongo
+
+Inventory --> Mongo
+```

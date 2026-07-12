@@ -1,0 +1,55 @@
+# Deployment Architecture
+
+```mermaid
+flowchart TB
+
+Internet
+
+Browser
+
+Nginx["Reverse Proxy"]
+
+Spring["Spring Boot Application"]
+
+Mongo["MongoDB"]
+
+Redis["Redis"]
+
+WebSocket["WebSocket"]
+
+Grafana
+
+Loki
+
+Prometheus
+
+WhatsApp
+
+Telegram
+
+Razorpay
+
+Internet --> Browser
+
+Browser --> Nginx
+
+Nginx --> Spring
+
+Spring --> Mongo
+
+Spring --> Redis
+
+Spring --> WebSocket
+
+Spring --> Razorpay
+
+Spring --> WhatsApp
+
+Spring --> Telegram
+
+Spring --> Prometheus
+
+Prometheus --> Grafana
+
+Spring --> Loki
+```

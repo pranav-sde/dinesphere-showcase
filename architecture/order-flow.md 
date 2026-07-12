@@ -1,0 +1,39 @@
+# Order Lifecycle
+
+```mermaid
+flowchart TD
+
+Customer
+
+Cart
+
+Orders
+
+Inventory
+
+Kitchen
+
+Captain
+
+Payment
+
+Notification
+
+Completed
+
+Customer --> Cart
+
+Cart --> Orders
+
+Orders --> Inventory
+
+Inventory --> Kitchen
+
+Kitchen --> Captain
+
+Captain --> Payment
+
+Payment --> Notification
+
+Notification --> Completed
+```

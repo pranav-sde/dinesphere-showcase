@@ -1,0 +1,59 @@
+# Container Diagram
+
+The Container Diagram illustrates the major runtime building blocks of DineSphere.
+
+Although DineSphere follows a **Modular Monolith** architecture, business capabilities are isolated into independent modules with clear responsibilities and well-defined boundaries. This allows the application to evolve toward independently deployable services in the future if required.
+
+```mermaid
+flowchart TB
+
+Customer["👤 Customer"]
+Owner["🏪 Restaurant Owner"]
+Staff["👨‍🍳 Restaurant Staff"]
+Admin["🛡️ Platform Admin"]
+
+Browser["🌐 Web / Mobile Browser"]
+
+Application["☕ DineSphere Spring Boot Application"]
+
+subgraph Modules["Business Domains"]
+Auth["Authentication"]
+Menu["Menu"]
+Cart["Cart"]
+Orders["Orders"]
+Inventory["Inventory"]
+Kitchen["Kitchen"]
+Captain["Captain"]
+Hotel["Hotel"]
+Bar["Bar"]
+Payment["Payment"]
+Subscription["Subscription"]
+Notification["Notification"]
+Dashboard["Dashboard"]
+end
+
+Mongo["🍃 MongoDB"]
+Redis["⚡ Redis"]
+WS["🔌 WebSocket/STOMP"]
+
+Razorpay["💳 Razorpay"]
+Whatsapp["📲 WhatsApp API"]
+Telegram["📨 Telegram Bot"]
+
+Customer --> Browser
+Owner --> Browser
+Staff --> Browser
+Admin --> Browser
+
+Browser --> Application
+
+Application --> Modules
+
+Modules --> Mongo
+Modules --> Redis
+Modules --> WS
+
+Application --> Razorpay
+Application --> Whatsapp
+Application --> Telegram
+```

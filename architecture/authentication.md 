@@ -1,0 +1,35 @@
+# Authentication Flow
+
+```mermaid
+sequenceDiagram
+
+participant Customer
+
+participant Browser
+
+participant Auth
+
+participant JWT
+
+participant Database
+
+Customer->>Browser: Scan QR
+
+Browser->>Auth: Login Request
+
+Auth->>Database: Validate Restaurant & QR
+
+Database-->>Auth: Success
+
+Auth->>JWT: Generate Token
+
+JWT-->>Browser: JWT
+
+Browser->>Auth: API Request
+
+Auth->>JWT: Validate Token
+
+JWT-->>Auth: Valid
+
+Auth-->>Browser: Response
+```
