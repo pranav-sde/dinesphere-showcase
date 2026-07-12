@@ -34,3 +34,169 @@ The platform focuses on scalability, security, modularity, and low-latency commu
 - Dockerized Services
 - Hotels, Rooms and Table Integrated QR
 - Live Waiter Calling functionality
+
+  
+
+  ## 🛠 Tech Stack
+
+
+
+| Layer | Technology |
+
+|--------|------------|
+
+| Language | Java |
+
+| Framework | Spring Boot |
+
+| Architecture | Microservices |
+
+| API Gateway | Spring Cloud Gateway |
+
+| Authentication | JWT |
+
+| Database | MongoDB + MySQL |
+
+| Cache | Redis |
+
+| Messaging | Kafka |
+
+| Containerization | Docker |
+
+| Cloud | AWS |
+
+
+
+
+
+## 🏗 System Architecture
+
+
+
+> System Architecture Diagram
+
+
+
+![Architecture](architecture/system-architecture.png)
+
+
+
+
+
+## 🔧 Microservices
+
+
+
+### API Gateway
+
+
+
+- Single entry point
+
+- JWT validation
+
+- Routing
+
+- Authentication
+
+
+
+---
+
+
+
+### Authentication Service
+
+
+
+- Customer Session Creation
+
+- Owner Authentication
+
+- JWT Generation
+
+- QR Validation
+
+
+
+---
+
+
+
+### Menu Service
+
+
+
+- Categories
+
+- Items
+
+- Availability
+
+- Restaurant Menus
+
+
+
+---
+
+
+
+### Cart Service
+
+
+
+- Redis-based Cart
+
+- Session Storage
+
+- Fast Checkout
+
+
+
+---
+
+
+
+### Order Service
+
+
+
+- Order Lifecycle
+
+- Pricing
+
+- Taxes
+
+- Status Updates
+
+
+
+---
+
+
+
+### Inventory Service
+
+
+
+- Stock Validation
+
+- Reservation
+
+- Release Inventory
+
+
+
+---
+
+
+
+### Payment Service
+
+
+
+- Payment Processing
+
+- Order Confirmation
+
+
