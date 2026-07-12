@@ -1,188 +1,192 @@
-# Monitoring & Observability
+# Deployment Architecture
 
 ## Overview
 
-Operating a production backend requires more than processing requests successfully.
+DineSphere is designed to be deployed as a production-ready backend platform with a modular architecture, containerized deployment, and external infrastructure services.
 
-The platform must provide visibility into application health, request execution, failures, and performance.
-
-DineSphere incorporates observability practices to simplify debugging, monitor system behavior, and improve operational reliability.
+The deployment strategy emphasizes simplicity, maintainability, scalability, and operational reliability while supporting future horizontal scaling.
 
 ---
 
-# Monitoring Goals
+# High-Level Deployment
 
-The monitoring strategy focuses on:
-
-- System Health
-- Request Visibility
-- Performance Analysis
-- Error Diagnosis
-- Production Troubleshooting
-- Operational Metrics
-
----
-
-# Observability Stack
-
-| Component | Purpose |
-|------------|----------|
-| Grafana | Dashboards & Visualization |
-| Loki | Centralized Log Aggregation |
-| Prometheus | Metrics Collection |
-| Spring Boot Actuator | Application Health & Metrics |
+```text
+                Internet
+                     │
+                     ▼
+              Reverse Proxy
+                     │
+                     ▼
+      Spring Boot Application
+                     │
+ ┌──────────┬─────────┬──────────┐
+ ▼          ▼         ▼          ▼
+MongoDB   Redis   WebSocket   External APIs
+                     │
+                     ▼
+            Monitoring Stack
+```
 
 ---
 
-# Logging Architecture
+# Runtime Components
 
-Every incoming request generates structured application logs.
-
-Typical log information includes:
-
-- Request Identifier
-- Request Path
-- HTTP Method
-- Response Status
-- Processing Duration
-- User Context
-- Restaurant Context
-
-Structured logging enables efficient filtering and production debugging.
+| Component | Responsibility |
+|------------|----------------|
+| Reverse Proxy | Incoming request routing |
+| Spring Boot | Business logic |
+| MongoDB | Primary data storage |
+| Redis | Layered caching |
+| WebSocket | Real-time communication |
+| External APIs | Payment & Notifications |
 
 ---
 
-# Metrics Collection
+# Containerization
 
-The platform continuously collects operational metrics including:
+The application is containerized using Docker.
 
-- Request Count
-- Request Latency
-- Error Rate
-- Active Sessions
-- Order Throughput
-- Payment Activity
-- System Health
+Containerization provides:
 
-These metrics help identify performance bottlenecks before they impact users.
+- Environment consistency
+- Simplified deployment
+- Reproducible builds
+- Easier scaling
+- Isolation of runtime dependencies
 
 ---
 
-# Health Monitoring
+# Environment Configuration
 
-The application exposes health information for operational monitoring.
+Application behavior is configured through environment variables.
 
-Typical health indicators include:
+Typical configuration includes:
 
-- Application Status
-- Database Connectivity
-- Cache Availability
-- External Service Reachability
-- Resource Utilization
+- Database connection
+- Cache configuration
+- JWT configuration
+- External API credentials
+- Logging configuration
+- Deployment profiles
 
-Health checks support automated monitoring and deployment validation.
-
----
-
-# Centralized Logging
-
-Logs from different application components are aggregated into a centralized logging platform.
-
-Benefits include:
-
-- Faster Issue Investigation
-- Request Tracing
-- Historical Log Analysis
-- Production Debugging
+Separating configuration from application code improves security and deployment flexibility.
 
 ---
 
-# Dashboard Strategy
+# Reverse Proxy
 
-Operational dashboards provide visibility into key business and technical metrics.
+A reverse proxy sits in front of the application.
 
-Examples include:
+Responsibilities include:
 
-## Application
-
-- Requests per Minute
-- Average Response Time
-- Error Percentage
-- JVM Health
-
----
-
-## Business
-
-- Active Orders
-- Restaurant Activity
-- Payment Status
-- Kitchen Queue
-- Subscription Status
+- HTTPS termination
+- Request routing
+- Static content delivery
+- Compression
+- Security headers
 
 ---
 
-# Error Monitoring
+# Database Deployment
 
-Errors are captured with sufficient context to support root-cause analysis.
+MongoDB serves as the primary persistent data store.
 
-Typical information includes:
+It stores:
 
-- Timestamp
-- Service
-- Request Identifier
-- Exception Details
-- Business Context
+- Restaurants
+- Menus
+- Orders
+- Inventory
+- Users
+- Configuration
+- Analytics
 
-This improves troubleshooting and reduces investigation time.
-
----
-
-# Performance Monitoring
-
-The platform continuously monitors:
-
-- API Response Times
-- Database Query Performance
-- Cache Effectiveness
-- Memory Usage
-- CPU Utilization
-
-These metrics guide performance optimization efforts.
+The database remains independent of application instances.
 
 ---
 
-# Production Troubleshooting
+# Cache Layer
 
-Monitoring enables engineers to:
+Redis provides a shared cache layer.
 
-- Identify slow endpoints
-- Diagnose failed requests
-- Investigate production incidents
-- Trace request execution
-- Analyze application behavior
+Typical responsibilities include:
 
----
-
-# Engineering Principles
-
-The monitoring strategy follows these principles:
-
-- Observability First
-- Structured Logging
-- Actionable Metrics
-- Production Visibility
-- Fast Incident Diagnosis
-- Continuous Monitoring
+- Frequently accessed data
+- Performance optimization
+- Reduced database load
 
 ---
 
-# Future Enhancements
+# Real-Time Communication
 
-Potential future improvements include:
+WebSocket enables real-time communication between the backend and connected clients.
 
-- Distributed Tracing
-- Alerting Policies
-- SLA Dashboards
-- Capacity Planning
-- Automated Incident Detection
+Typical use cases include:
+
+- Order updates
+- Kitchen notifications
+- Dashboard refresh
+- Captain alerts
+
+---
+
+# External Integrations
+
+The platform integrates with external providers for business capabilities such as:
+
+- Payment processing
+- Customer notifications
+- Messaging platforms
+
+These integrations remain isolated from core business domains.
+
+---
+
+# Monitoring
+
+Production deployments include operational monitoring through:
+
+- Metrics collection
+- Centralized logging
+- Health monitoring
+- Performance dashboards
+
+This improves system reliability and troubleshooting.
+
+---
+
+# Scalability
+
+The deployment architecture supports future scaling through:
+
+- Stateless application design
+- Independent infrastructure services
+- Modular business domains
+- Container-based deployment
+
+These characteristics simplify future horizontal scaling.
+
+---
+
+# Reliability
+
+The deployment strategy emphasizes:
+
+- Fault isolation
+- Service monitoring
+- Recoverable failures
+- Secure configuration
+- Production observability
+
+---
+
+# Future Evolution
+
+Potential future enhancements include:
+
+- Kubernetes
+- Auto Scaling
+- CI/CD Pipelines
+- Blue-Green Deployments
+- Rolling Updates
+- Multi-Region Deployment
