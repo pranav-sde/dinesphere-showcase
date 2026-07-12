@@ -1,0 +1,35 @@
+# System Context
+
+The System Context diagram illustrates the external actors and systems interacting with DineSphere.
+
+DineSphere acts as the central platform connecting customers, restaurant staff, owners, administrators, external payment providers, notification services, and backend infrastructure.
+
+```mermaid
+flowchart TB
+
+Customer["👤 Customer"]
+Owner["🏪 Restaurant Owner"]
+Staff["👨‍🍳 Kitchen / Captain / Staff"]
+Admin["🛡️ Platform Admin"]
+
+System["🍽️ DineSphere Platform"]
+
+Mongo["MongoDB"]
+Redis["Redis Layered Cache"]
+Payment["Razorpay"]
+Whatsapp["WhatsApp Cloud API"]
+Telegram["Telegram Bot API"]
+Monitoring["Grafana / Loki / Prometheus"]
+
+Customer --> System
+Owner --> System
+Staff --> System
+Admin --> System
+
+System --> Mongo
+System --> Redis
+System --> Payment
+System --> Whatsapp
+System --> Telegram
+System --> Monitoring
+```
